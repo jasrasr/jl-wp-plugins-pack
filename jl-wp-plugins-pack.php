@@ -34,6 +34,7 @@ require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-
 require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-visibility.php';
 
 require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-content-audit.php';
+require_once JL_WP_PLUGINS_PACK_PLUGIN_DIR . 'includes/class-jl-wp-plugins-pack-migration-audit.php';
 
 register_activation_hook(__FILE__, ['JL_GitHub_PowerShell_Drafts', 'activate']);
 register_deactivation_hook(__FILE__, ['JL_GitHub_PowerShell_Drafts', 'deactivate']);
@@ -54,4 +55,5 @@ add_action('plugins_loaded', static function () {
     new JL_WP_Plugins_Pack_Custom_404();
     new JL_WP_Plugins_Pack_Visibility();
     new JL_WP_Plugins_Pack_Content_Audit();
+    new JL_WP_Plugins_Pack_Migration_Audit();
 });
