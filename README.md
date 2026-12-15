@@ -372,3 +372,29 @@ Do not ignore `.agents/` if you use it for shared Codex/agent project instructio
    - Bump the plugin version constants/header.
    - Commit and push to GitHub.
    - Update from WordPress Admin using Git Updater.
+
+## JL Migration Audit
+
+**Tools → JL Migration Audit** inventories stored links and media in published posts
+without editing content, WordPress settings, or URLs. Enter the old site's hostname
+on both copies. Set staging's WordPress home URL to a distinct staging host that
+already routes to the VPS (otherwise HTTP checks are not a migration comparison). On staging, an absolute URL to that hostname is flagged even when
+the original site still serves it; a local check uses the staging origin, not the
+absolute URL's origin. Use the same report on shared hosting as a baseline.
+
+For a full comparison from a host that has WP-CLI:
+
+```sh
+wp jl migration-audit --source-host=example.com > migration-audit.csv
+# Optional live checks. Run at a quiet time; remote requests are sequential.
+wp jl migration-audit --source-host=example.com --check-http > migration-audit-http.csv
+```
+
+Compare by post path and stored URL. Check missing uploads on staging first. Relative
+internal links can still be broken; absolute internal links are migration flags,
+not necessarily broken. The HTTP option uses safe HEAD requests; redirects, timeouts,
+blocked requests and non-success statuses other than 404/410 require review.
+A 2xx does not verify the returned content or rule out a soft 404. A missing local
+file can be intentional if media is offloaded. The audit does not expand dynamic
+blocks, execute shortcodes, scan themes, follow redirects, or schedule recurring
+checks. Keep the existing broken-link checker for ongoing monitoring.
