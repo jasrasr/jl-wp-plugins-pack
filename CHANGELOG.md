@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 - 1.5.9
+
+- Add the read-only WordPress migration audit.
+
 ## 2026-11-27 - 1.5.7
 
 - Add the tested WordPress version, stable tag, and GPL license metadata to the readme.
