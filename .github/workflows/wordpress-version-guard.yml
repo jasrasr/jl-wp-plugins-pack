@@ -17,3 +17,5 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python3 .github/scripts/wordpress-release.py pr "$BASE_SHA"
+      - name: Verify release guard edge cases
+        run: python3 .github/scripts/test-wordpress-release.py
