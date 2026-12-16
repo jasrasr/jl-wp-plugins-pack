@@ -1,0 +1,21 @@
+name: Release version check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  version-guard:
+    name: Release version check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check version of the proposed merge
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 .github/scripts/wordpress-release.py pr "$BASE_SHA"
+      - name: Verify release guard edge cases
+        run: python3 .github/scripts/test-wordpress-release.py
